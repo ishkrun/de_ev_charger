@@ -3,10 +3,13 @@ Minimal Tuya Cloud OpenAPI client (HMAC-SHA256 signing)."""
 import hashlib
 import hmac
 import json
+import logging
 import time
 import uuid
 
 import aiohttp
+
+_LOGGER = logging.getLogger(__name__)
 
 
 class TuyaApiError(Exception):
@@ -81,6 +84,9 @@ class TuyaCloudApi:
         return {item["code"]: item["value"] for item in res}
 
     async def send(self, device_id, code, value):
+        # Каждая команда в облако - одна строка в журнале (включается «Enable debug logging»)
+        # Every command sent to the cloud - one log line (turned on via "Enable debug logging")
+        _LOGGER.debug("Команда / Command: %s=%s", code, value)
         await self.request(
             "POST",
             f"/v1.0/iot-03/devices/{device_id}/commands",

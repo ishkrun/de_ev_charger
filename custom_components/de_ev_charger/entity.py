@@ -48,7 +48,7 @@ class EvEntity(CoordinatorEntity):
         At most one command per COMMAND_COOLDOWN s (protection against repeated presses)."""
         now = time.monotonic()
         if now - self._last_command < COMMAND_COOLDOWN:
-            _LOGGER.debug("%s: повтор пропущен (%s с)", self.entity_id, COMMAND_COOLDOWN)
+            _LOGGER.debug("%s: повтор пропущен / repeat skipped (%s s)", self.entity_id, COMMAND_COOLDOWN)
             return False
         self._last_command = now
         return True

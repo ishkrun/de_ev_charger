@@ -25,6 +25,7 @@
 ### Архитектура (`custom_components/de_ev_charger/`)
 - `api.py` — свой клиент Tuya OpenAPI (HMAC-SHA256, токен `/v1.0/token?grant_type=1`, авто-рефреш при 1010/1011).
   Статус: `GET /v1.0/iot-03/devices/{id}/status`, команды: `POST /v1.0/iot-03/devices/{id}/commands`.
+  Каждая отправленная команда пишется в журнал на уровне debug: `Команда / Command: code=value`.
 - `__init__.py` — `EvCoordinator` (DataUpdateCoordinator): опрос `SCAN_INTERVAL`=30 с;
   после любой команды (`async_send`, `async_set_charge_mode`) доп. опросы по `REFRESH_DELAYS`=(3, 10) с через `async_refresh()` (без debounce);
   `charge_mode` хранится локально в `Store`, т.к. облако не отдаёт `x_charge_mode`.
@@ -122,6 +123,7 @@ Answer briefly, in Russian. Give code in full, not in fragments.
 ### Architecture (`custom_components/de_ev_charger/`)
 - `api.py` — own Tuya OpenAPI client (HMAC-SHA256, token `/v1.0/token?grant_type=1`, auto refresh on 1010/1011).
   Status: `GET /v1.0/iot-03/devices/{id}/status`, commands: `POST /v1.0/iot-03/devices/{id}/commands`.
+  Every command sent is logged at debug level: `Команда / Command: code=value`.
 - `__init__.py` — `EvCoordinator` (DataUpdateCoordinator): polling every `SCAN_INTERVAL`=30 s;
   after any command (`async_send`, `async_set_charge_mode`) extra polls at `REFRESH_DELAYS`=(3, 10) s via `async_refresh()` (no debounce);
   `charge_mode` is stored locally in `Store` because the cloud does not return `x_charge_mode`.
@@ -205,6 +207,7 @@ Responde de forma breve, en ruso. Entrega el código completo, no a trozos.
 ### Arquitectura (`custom_components/de_ev_charger/`)
 - `api.py` — cliente propio de Tuya OpenAPI (HMAC-SHA256, token `/v1.0/token?grant_type=1`, renovación automática con 1010/1011).
   Estado: `GET /v1.0/iot-03/devices/{id}/status`, comandos: `POST /v1.0/iot-03/devices/{id}/commands`.
+  Cada comando enviado se registra en nivel debug: `Команда / Command: code=value`.
 - `__init__.py` — `EvCoordinator` (DataUpdateCoordinator): sondeo cada `SCAN_INTERVAL`=30 s;
   tras cualquier comando (`async_send`, `async_set_charge_mode`), sondeos extra a `REFRESH_DELAYS`=(3, 10) s mediante `async_refresh()` (sin debounce);
   `charge_mode` se guarda localmente en `Store` porque la nube no devuelve `x_charge_mode`.

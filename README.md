@@ -59,6 +59,10 @@
 Язык карточки — как в Home Assistant или выбранный в её редакторе (`language: ru | en | es`).
 При испанском языке системы HA создаёт entity_id новых сущностей по-испански (например `sensor.de_ev_charger_estado`) — карточка это учитывает.
 
+### Диагностика
+Сколько команд реально уходит в облако: страница интеграции → ⋮ → *Включить отладочное журналирование* → нажать кнопку →
+⋮ → *Отключить отладочное журналирование* (скачается журнал). Каждая команда — строка `Команда / Command: x_nfc_cfg=True`.
+
 ### Ограничения
 - Облако не хранит `x_charge_mode`, поэтому режим и расписание запоминаются локально в HA.
 - Отдельной команды «стоп зарядки» нет: используется включение расписания.
@@ -121,6 +125,10 @@ The integration and the card are translated into Russian, English and Spanish: s
 The card language follows Home Assistant or the one chosen in its editor (`language: ru | en | es`).
 With a Spanish system language HA creates entity_ids of new entities in Spanish (e.g. `sensor.de_ev_charger_estado`) — the card handles that.
 
+### Diagnostics
+To see how many commands actually reach the cloud: integration page → ⋮ → *Enable debug logging* → press the button →
+⋮ → *Disable debug logging* (the log is downloaded). Each command is one line `Команда / Command: x_nfc_cfg=True`.
+
 ### Limitations
 - The cloud does not keep `x_charge_mode`, so the mode and schedule are stored locally in HA.
 - There is no dedicated "stop charging" command: turning the schedule on is used instead.
@@ -182,6 +190,10 @@ En el editor de la tarjeta se elige el idioma y, si hay varios cargadores, el di
 La integración y la tarjeta están traducidas al ruso, inglés y español: configuración, nombres de entidades, estados y textos de la tarjeta.
 El idioma de la tarjeta sigue a Home Assistant o al elegido en su editor (`language: ru | en | es`).
 Con el idioma del sistema en español, HA crea los entity_id de las entidades nuevas en español (p. ej. `sensor.de_ev_charger_estado`); la tarjeta lo tiene en cuenta.
+
+### Diagnóstico
+Para ver cuántos comandos llegan realmente a la nube: página de la integración → ⋮ → *Activar el registro de depuración* → pulsar el botón →
+⋮ → *Desactivar el registro de depuración* (se descarga el registro). Cada comando es una línea `Команда / Command: x_nfc_cfg=True`.
 
 ### Limitaciones
 - La nube no guarda `x_charge_mode`, por eso el modo y el horario se almacenan localmente en HA.
